@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Online student application and registration form">
+  <title>Student Registration Portal</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-mark">SR</span><span>Student<span class="brand-light">Portal</span></span></a>
+  <span class="top-note">BCSL504 · Web Technology Lab</span>
+</header>
+<main class="layout">
+  <section class="intro">
+    <p class="eyebrow">APPLICATION 2026–27</p>
+    <h1>Your next chapter<br><span>starts here.</span></h1>
+    <p class="intro-copy">Complete the application form carefully. Your submitted details will be displayed in a formatted application summary.</p>
+    <div class="intro-points">
+      <div><span class="point-icon">01</span><span>Personal information</span></div>
+      <div><span class="point-icon">02</span><span>Academic details</span></div>
+      <div><span class="point-icon">03</span><span>Contact information</span></div>
+    </div>
+    <div class="intro-foot">A simple, secure and student-friendly application experience.</div>
+  </section>
+
+  <section class="form-card">
+    <div class="form-heading">
+      <div><p class="eyebrow">STUDENT APPLICATION</p><h2>Registration form</h2></div>
+      <span class="required-note">* Required fields</span>
+    </div>
+    <form id="registrationForm" action="process.php" method="POST" novalidate>
+      <h3><span>01</span> Personal details</h3>
+      <div class="form-grid">
+        <div class="field full"><label for="full_name">Full name <b>*</b></label><input id="full_name" name="full_name" type="text" placeholder="Enter your full name" required maxlength="80"><small class="error"></small></div>
+        <div class="field"><label for="dob">Date of birth <b>*</b></label><input id="dob" name="dob" type="date" required><small class="error"></small></div>
+        <div class="field"><label for="gender">Gender <b>*</b></label><select id="gender" name="gender" required><option value="">Select gender</option><option>Male</option><option>Female</option><option>Prefer not to say</option><option>Other</option></select><small class="error"></small></div>
+        <div class="field"><label for="email">Email address <b>*</b></label><input id="email" name="email" type="email" placeholder="name@example.com" required maxlength="120"><small class="error"></small></div>
+        <div class="field"><label for="phone">Mobile number <b>*</b></label><input id="phone" name="phone" type="tel" placeholder="10-digit mobile number" required maxlength="10" inputmode="numeric"><small class="error"></small></div>
+      </div>
+
+      <h3><span>02</span> Academic details</h3>
+      <div class="form-grid">
+        <div class="field"><label for="usn">USN / Application ID</label><input id="usn" name="usn" type="text" placeholder="Enter USN / ID" maxlength="30"></div>
+        <div class="field"><label for="course">Course <b>*</b></label><select id="course" name="course" required><option value="">Select course</option><option>B.E. Computer Science and Engineering</option><option>B.E. Information Science and Engineering</option><option>B.E. Electronics and Communication</option><option>BCA</option><option>B.Sc.</option><option>Other</option></select><small class="error"></small></div>
+        <div class="field"><label for="semester">Current semester <b>*</b></label><select id="semester" name="semester" required><option value="">Select semester</option><option>1st Semester</option><option>2nd Semester</option><option>3rd Semester</option><option>4th Semester</option><option>5th Semester</option><option>6th Semester</option><option>7th Semester</option><option>8th Semester</option></select><small class="error"></small></div>
+        <div class="field"><label for="college">College name <b>*</b></label><input id="college" name="college" type="text" placeholder="Enter college name" required maxlength="120"><small class="error"></small></div>
+      </div>
+
+      <h3><span>03</span> Address details</h3>
+      <div class="form-grid">
+        <div class="field full"><label for="address">Address <b>*</b></label><textarea id="address" name="address" rows="3" placeholder="House number, street, area..." required maxlength="500"></textarea><small class="error"></small></div>
+        <div class="field"><label for="city">City <b>*</b></label><input id="city" name="city" type="text" placeholder="Enter city" required maxlength="60"><small class="error"></small></div>
+        <div class="field"><label for="pincode">PIN code <b>*</b></label><input id="pincode" name="pincode" type="text" placeholder="6-digit PIN code" required maxlength="6" inputmode="numeric"><small class="error"></small></div>
+      </div>
+      <label class="agree"><input type="checkbox" id="declaration" name="declaration" value="yes" required><span>I confirm that the information provided above is correct. <b>*</b></span></label>
+      <small class="error declaration-error"></small>
+      <button class="submit-btn" type="submit">Submit application <span>↗</span></button>
+      <p class="privacy-note">Demo project for BCSL504 Web Technology Lab. Do not enter sensitive personal information.</p>
+      <div id="formMessage" class="form-message" role="alert"></div>
+    </form>
+  </section>
+</main>
+<footer>© 2026 Student Registration Portal <span>·</span> BCSL504 Web Technology Lab</footer>
+<script src="assets/script.js"></script>
+</body>
+</html>
